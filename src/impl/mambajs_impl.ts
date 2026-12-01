@@ -142,16 +142,26 @@ export abstract class MambajsXeusKernelImpl extends XeusRemoteKernelBase {
         const isKernelSpecPkg = pkg.name === kernelPackageName;
         const isKernelBinaryPkg = pkg.name === kernelPackageName || pkg.name === 'xeus-pywrap';
         const pkgUrl = computePackageUrl(pkg, filename, channelInfo);
+        // Cache the raw archive extraction (not the processed output of untarCondaPackage) as
+        // installPackagesToEmscriptenFS will run untarCondaPackage on it again in
+        // initializeFileSystem, and that expects the raw `info/` or `pkg-*`/`info-*` entries.
+        const cachingUntarjs: IUnpackJSAPI = {
+          extract: async (url: string) => {
+            const raw = await this._untarjs!.extract(url);
+            this._extractedCache.set(filename, raw);
+            return raw;
+          },
+          extractData: this._untarjs!.extractData,
+        };
         const pkgData: FilesData = await untarCondaPackage({
           url: pkgUrl,
-          untarjs: this._untarjs!,
+          untarjs: cachingUntarjs,
         });
         nDone++;
         this._progress(
           0.1 + (0.6 * nDone) / nPkgs,
           `Downloading and extracting packages (${nDone}/${nPkgs})`,
         );
-        this._extractedCache.set(filename, pkgData);
         Object.keys(pkgData).forEach((name) => {
           if (soRegex.test(name) || (isKernelBinaryPkg && binRegex.test(name))) {
             let type = 'application/wasm';
