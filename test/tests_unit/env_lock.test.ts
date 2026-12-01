@@ -5,7 +5,7 @@ describe('createEnvLock', () => {
   const params: [string, string[]][] = [
     ['xeus-cpp', ['cppinterop', 'nlohmann_json']],
     ['xeus-lfortran', []],
-    ['xeus-lua', ['python', 'nlohmann_json']],
+    ['xeus-lua', ['xeus', 'xeus-lua']],
     ['xeus-octave', ['python']],
     ['xeus-python', ['ipython', 'python', 'python_abi', 'xeus-python-shell']],
     ['xeus-r', ['r-base']],
