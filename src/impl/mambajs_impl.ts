@@ -9,9 +9,13 @@ import type {
   IInstalledData,
   IUninstallationCommandOptions,
 } from '@emscripten-forge/mambajs-core';
-import { computePackageUrl, getPythonVersion } from '@emscripten-forge/mambajs-core';
+import {
+  computePackageUrl,
+  getPythonVersion,
+  untarCondaPackage,
+} from '@emscripten-forge/mambajs-core';
 import type { FilesData, IUnpackJSAPI } from '@emscripten-forge/untarjs';
-import { fetchByteArray, initUntarJS } from '@emscripten-forge/untarjs';
+import { initUntarJS } from '@emscripten-forge/untarjs';
 import type { IXeusWorkerLogger } from '@jupyterlite/xeus-core';
 import { XeusRemoteKernelBase } from '@jupyterlite/xeus-core';
 import type { InstallProgress } from '../defs';
@@ -138,8 +142,10 @@ export abstract class MambajsXeusKernelImpl extends XeusRemoteKernelBase {
         const isKernelSpecPkg = pkg.name === kernelPackageName;
         const isKernelBinaryPkg = pkg.name === kernelPackageName || pkg.name === 'xeus-pywrap';
         const pkgUrl = computePackageUrl(pkg, filename, channelInfo);
-        const wholePkgData = await fetchByteArray(pkgUrl);
-        const pkgData: FilesData = await this._untarjs!.extractData(wholePkgData);
+        const pkgData: FilesData = await untarCondaPackage({
+          url: pkgUrl,
+          untarjs: this._untarjs!,
+        });
         nDone++;
         this._progress(
           0.1 + (0.6 * nDone) / nPkgs,
