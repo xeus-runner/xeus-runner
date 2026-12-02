@@ -4,7 +4,6 @@ describe('Shakespearelang kernel', () => {
   it.each([false, true])('runs, worker: %s', async (worker) => {
     const kernel = new XeusKernel({
       type: 'shakespearelang',
-      channels: ['standard-4x'], // Temporary
       worker,
     });
     const code = `Do Not Adieu, a play in two acts.
@@ -112,7 +111,6 @@ Ophelia:
   it.skip.each([false, true])('writes errors to stderr, worker: %s', async (worker) => {
     const kernel = new XeusKernel({
       type: 'shakespearelang',
-      channels: ['standard-4x'], // Temporary
       worker,
     });
     const raiseReturn = await kernel.execute({

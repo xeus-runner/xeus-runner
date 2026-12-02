@@ -9,7 +9,6 @@ test.describe('Shakespearelang kernel', () => {
         const kernel = new (globalThis as any).XeusKernel({
           type: 'shakespearelang',
           worker,
-          channels: ['standard-4x'], // Temporary
         });
         const code = `Do Not Adieu, a play in two acts.
 
@@ -123,7 +122,6 @@ Ophelia:
         const kernel = new (globalThis as any).XeusKernel({
           type: 'shakespearelang',
           worker,
-          channels: ['standard-4x'], // Temporary
         });
         const raiseReturn = await kernel.execute({
           code: `An Erroneous Play.

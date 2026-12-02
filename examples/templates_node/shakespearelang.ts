@@ -4,7 +4,6 @@ import { FileLogger, XeusKernel } from '@xeus-runner/xeus-runner';
 
 const kernel = new XeusKernel({
   type: 'shakespearelang',
-  channels: ['standard-4x'], // Until xeus-shakespearelang for 6x is available
   logger: new FileLogger({ filename: 'xeus-runner.log' }),
   worker: process.argv.includes('--worker'),
 });
