@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { themes as prismThemes } from 'prism-react-renderer';
 
 const { version } = JSON.parse(readFileSync('../package.json', 'utf8'));
 
@@ -60,6 +61,10 @@ export default {
     ],
   ],
   themeConfig: {
+    prism: {
+      theme: prismThemes.oneLight,
+      darkTheme: prismThemes.palenight,
+    },
     navbar: {
       title: 'xeus-runner',
       items: [

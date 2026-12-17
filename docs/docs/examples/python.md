@@ -1,8 +1,10 @@
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import LiveExample from '@site/src/components/LiveExample';
 
 # Python
 
 Run a Python kernel in the browser, using `matplotlib`, and show the plot in the `target` element.
+
+<LiveExample name="python">
 
 ```html live
 <!DOCTYPE html>
@@ -41,7 +43,4 @@ ax.set_title('Matplotlib contour plot');`;
 </html>
 ```
 
-<iframe
-  src={useBaseUrl('/live/python.html')}
-  style={{ width: '100%', border: 'none' }}
-/>
+</LiveExample>

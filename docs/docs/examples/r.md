@@ -1,8 +1,10 @@
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import LiveExample from '@site/src/components/LiveExample';
 
 # R
 
 Run an R kernel in the browser, using `ggplot2`, and show the plot in the `target` element.
+
+<LiveExample name="r">
 
 ```html live
 <!DOCTYPE html>
@@ -39,7 +41,4 @@ ggplot(data, aes(x = x, y = y, z = z)) +
 </html>
 ```
 
-<iframe
-  src={useBaseUrl('/live/r.html')}
-  style={{ width: '100%', border: 'none' }}
-/>
+</LiveExample>

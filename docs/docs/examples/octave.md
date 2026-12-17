@@ -1,8 +1,10 @@
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import LiveExample from '@site/src/components/LiveExample';
 
 # Octave
 
 Run an Octave kernel in the browser to solve a linear system, and show the output in the `target` element.
+
+<LiveExample name="octave">
 
 ```html live
 <!DOCTYPE html>
@@ -32,7 +34,4 @@ x = inv(A) * b`;
 </html>
 ```
 
-<iframe
-  src={useBaseUrl('/live/octave.html')}
-  style={{ width: '100%', border: 'none' }}
-/>
+</LiveExample>

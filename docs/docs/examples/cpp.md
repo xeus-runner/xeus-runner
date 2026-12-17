@@ -1,8 +1,10 @@
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import LiveExample from '@site/src/components/LiveExample';
 
 # C++
 
 Run a C++ kernel in the browser, using `xtensor`, and show the output in the `target` element.
+
+<LiveExample name="cpp">
 
 ```html live
 <!DOCTYPE html>
@@ -47,7 +49,4 @@ std::cout << res << std::endl;`;
 </html>
 ```
 
-<iframe
-  src={useBaseUrl('/live/cpp.html')}
-  style={{ width: '100%', border: 'none' }}
-/>
+</LiveExample>

@@ -16,6 +16,25 @@ button:disabled {
   margin-left: 1em;
 }
 
+#coi {
+  float: right;
+  font-size: 0.8em;
+  font-weight: bold;
+  border: solid 1px;
+  border-radius: 1em;
+  padding: 0.2em 0.8em;
+}
+
+#coi.on {
+  color: #1b6e3c;
+  background-color: #d7f0e0;
+}
+
+#coi.off {
+  color: #b35900;
+  background-color: #ffe8cc;
+}
+
 #target {
   margin-top: 0.5em;
   min-height: 2em;
@@ -63,4 +82,65 @@ button:disabled {
 .xr-stderr {
   border: solid 1px red;
   background-color: #ffcccc;
+}
+
+[data-theme="dark"] body {
+  color: #e3e3e3;
+}
+
+[data-theme="dark"] .xr-code {
+  border-color: #596080;
+  background-color: #292d3e;
+  color: #bfc7d5;
+}
+
+[data-theme="dark"] .xr-stdout {
+  border-color: #4c4f54;
+  background-color: #242526;
+}
+
+[data-theme="dark"] .xr-stderr {
+  border-color: #b33a3a;
+  background-color: #4b1818;
+}
+
+/* Lighter CodeMirror token colors for dark mode. */
+[data-theme="dark"] .cm-s-default .cm-keyword {
+  color: #c792ea;
+}
+
+[data-theme="dark"] .cm-s-default .cm-string,
+[data-theme="dark"] .cm-s-default .cm-string-2 {
+  color: #c3e88d;
+}
+
+[data-theme="dark"] .cm-s-default .cm-number,
+[data-theme="dark"] .cm-s-default .cm-atom {
+  color: #f78c6c;
+}
+
+[data-theme="dark"] .cm-s-default .cm-comment {
+  color: #8a91b4;
+}
+
+[data-theme="dark"] .cm-s-default .cm-def,
+[data-theme="dark"] .cm-s-default .cm-variable-2,
+[data-theme="dark"] .cm-s-default .cm-attribute {
+  color: #82aaff;
+}
+
+[data-theme="dark"] .cm-s-default .cm-builtin,
+[data-theme="dark"] .cm-s-default .cm-variable-3,
+[data-theme="dark"] .cm-s-default .cm-type {
+  color: #ffcb6b;
+}
+
+[data-theme="dark"] .cm-s-default .cm-meta,
+[data-theme="dark"] .cm-s-default .cm-qualifier,
+[data-theme="dark"] .cm-s-default .cm-bracket {
+  color: #89ddff;
+}
+
+[data-theme="dark"] .cm-s-default .cm-tag {
+  color: #f07178;
 }
