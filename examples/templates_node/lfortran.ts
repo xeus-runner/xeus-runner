@@ -7,7 +7,8 @@ const kernel = new XeusKernel({
   logger: new FileLogger({ filename: 'xeus-runner.log' }),
   worker: process.argv.includes('--worker'),
 });
-const code = `real :: a, b, result
+const code = `
+real :: a, b, result
 a = 5.7
 b = 0.5
 result = a + b

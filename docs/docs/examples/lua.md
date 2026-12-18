@@ -24,7 +24,8 @@ Run a Lua kernel in the browser to compute Fibonacci numbers and sort a table, a
     let code = `print("Lua: " .. _VERSION)`;
     kernel.execute({ code });
 
-    code = `memo = {1, 1}
+    code = `
+memo = {1, 1}
 function fib(n)
   if not memo[n] then
     memo[n] = fib(n - 1) + fib(n - 2)

@@ -7,7 +7,8 @@ const kernel = new XeusKernel({
   messageHandler: new DOMMessageHandler({ targetElement: 'target', progressElement: 'progress' }),
   // :worker:
 });
-const code = `#include <iostream>
+const code = `
+#include <iostream>
 float f = 1.23;
 std::cout << "Hello from C++! " << f << std::endl;`;
 kernel.execute({ code });

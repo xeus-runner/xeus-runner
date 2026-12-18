@@ -31,7 +31,8 @@ Run an SQLite kernel in the browser to create and query a table of planets, and 
     code = `CREATE TABLE planets (name TEXT, type TEXT, radius_km REAL)`;
     kernel.execute({ code });
 
-    code = `INSERT INTO planets VALUES
+    code = `
+INSERT INTO planets VALUES
   ('Mercury', 'rock', 2440), ('Venus', 'rock', 6052), ('Earth', 'rock', 6371),
   ('Mars', 'rock', 3390), ('Jupiter', 'gas', 69911), ('Saturn', 'gas', 58232),
   ('Uranus', 'ice', 25362), ('Neptune', 'ice', 24622)`;
@@ -40,7 +41,8 @@ Run an SQLite kernel in the browser to create and query a table of planets, and 
     code = `SELECT name, radius_km FROM planets ORDER BY radius_km DESC LIMIT 3`;
     kernel.execute({ code });
 
-    code = `SELECT type, COUNT(*) AS count, ROUND(AVG(radius_km)) AS mean_radius_km
+    code = `
+SELECT type, COUNT(*) AS count, ROUND(AVG(radius_km)) AS mean_radius_km
   FROM planets GROUP BY type ORDER BY mean_radius_km`;
     kernel.execute({ code });
   </script>

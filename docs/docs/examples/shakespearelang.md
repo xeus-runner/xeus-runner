@@ -21,7 +21,8 @@ Run a Shakespearelang kernel in the browser to print the alphabet, and show the 
       messageHandler: new DOMMessageHandler({ targetElement: 'target', progressElement: 'progress' }),
       worker: true
     });
-    const code = `The Alphabet.
+    const code = `
+The Alphabet.
 
 Romeo, a letter.
 Juliet, a counter.

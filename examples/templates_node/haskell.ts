@@ -7,7 +7,8 @@ const kernel = new XeusKernel({
   logger: new FileLogger({ filename: 'xeus-runner.log' }),
   worker: process.argv.includes('--worker'),
 });
-const code = `main :: IO ()
+const code = `
+main :: IO ()
 main = putStrLn "Hello from Haskell!"
 main`;
 const ret = await kernel.execute({ code });

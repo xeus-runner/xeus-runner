@@ -112,11 +112,13 @@ test.describe('Python kernel', () => {
           platform: 'emscripten-wasm64',
           worker,
         });
-        const code0 = `from contourpy import contour_generator
+        const code0 = `
+from contourpy import contour_generator
 cg = contour_generator(z=[[1,2],[3,4]])
 cg.lines(2.5)`;
         const executeReturn0 = await kernel.execute({ code: code0 });
-        const code1 = `import platform as p
+        const code1 = `
+import platform as p
 print(p.system(), p.machine(), p.release())`;
         const executeReturn1 = await kernel.execute({ code: code1 });
         kernel.dispose();
@@ -143,11 +145,13 @@ print(p.system(), p.machine(), p.release())`;
           channels: ['standard-4x'],
           worker,
         });
-        const code0 = `from contourpy import contour_generator
+        const code0 = `
+from contourpy import contour_generator
 cg = contour_generator(z=[[1,2],[3,4]])
 cg.lines(2.5)`;
         const executeReturn0 = await kernel.execute({ code: code0 });
-        const code1 = `import platform as p
+        const code1 = `
+import platform as p
 print(p.system(), p.machine(), p.release())`;
         const executeReturn1 = await kernel.execute({ code: code1 });
         kernel.dispose();
@@ -204,7 +208,8 @@ print(p.system(), p.machine(), p.release())`;
           pipPackages: ['contourpy'],
           worker,
         });
-        const code = `from contourpy import contour_generator
+        const code = `
+from contourpy import contour_generator
 
 cg = contour_generator(z=[[1,2],[3,4]])
 cg.filled(2.5, 3.5)`;
@@ -240,13 +245,15 @@ cg.filled(2.5, 3.5)`;
           worker,
         });
         await kernel.execute({
-          code: `import matplotlib.pyplot as plt
+          code: `
+import matplotlib.pyplot as plt
 fig, ax = plt.subplots()
 cs = ax.contourf([[1, 2], [3, 4]])
 fig.colorbar(cs, ax=ax);`,
         });
         await kernel.execute({
-          code: `from IPython import display
+          code: `
+from IPython import display
 display.Image(filename='/share/jupyter/kernels/xpython/logo-64x64.png')`,
         });
         return [kernel.isWorker, crossOriginIsolated];
@@ -292,7 +299,8 @@ display.Image(filename='/share/jupyter/kernels/xpython/logo-64x64.png')`,
         });
 
         await kernel.execute({
-          code: `from bokeh.io import output_notebook
+          code: `
+from bokeh.io import output_notebook
 output_notebook()`,
         });
 
@@ -302,7 +310,8 @@ output_notebook()`,
         }
 
         await kernel.execute({
-          code: `from bokeh.layouts import layout
+          code: `
+from bokeh.layouts import layout
 from bokeh.models import Div, RangeSlider, Spinner
 from bokeh.plotting import figure, show
 
@@ -373,7 +382,8 @@ show(layout)
         });
 
         kernel.execute({
-          code: `import asyncio
+          code: `
+import asyncio
 
 async def recv_send(event1, event2):
     print('1) waiting for event1')
@@ -389,7 +399,8 @@ waiter_task = asyncio.create_task(recv_send(event1, event2))`,
         });
 
         kernel.execute({
-          code: `async def send_recv(event1, event2):
+          code: `
+async def send_recv(event1, event2):
     print('a) waiting at start')
     await asyncio.sleep(0.5)
     event1.set()
@@ -401,7 +412,8 @@ sender_task = asyncio.create_task(send_recv(event1, event2))`,
         });
 
         await kernel.execute({
-          code: `print(event1.is_set(), event2.is_set())
+          code: `
+print(event1.is_set(), event2.is_set())
 await asyncio.gather(waiter_task, sender_task)
 print(event1.is_set(), event2.is_set())`,
         });
@@ -455,7 +467,8 @@ print(event1.is_set(), event2.is_set())`,
           worker,
         });
         await kernel.execute({
-          code: `from colorcet import bgy
+          code: `
+from colorcet import bgy
 import datashader as ds
 import datashader.transfer_functions as tf
 import pandas as pd
@@ -512,7 +525,8 @@ tf.shade(cvs.points(df, 'x', 'y'), cmap=bgy)
           worker,
         });
         await kernel.execute({
-          code: `from pyjs.js import window
+          code: `
+from pyjs.js import window
 
 document = window.document
 

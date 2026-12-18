@@ -77,7 +77,7 @@ export class XeusKernel {
     const msg: KernelMessage.IExecuteRequestMsg = {
       channel: 'shell',
       content: {
-        code: options.code,
+        code: options.code.replace(/^\s*\n|\n\s*$/g, ''),
       },
       header: {
         msg_type: 'execute_request',

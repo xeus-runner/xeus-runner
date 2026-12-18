@@ -7,6 +7,7 @@ const kernel = new XeusKernel({
   messageHandler: new DOMMessageHandler({ targetElement: 'target', progressElement: 'progress' }),
   // :worker:
 });
-const code = `x <- "Hello from R!"
+const code = `
+x <- "Hello from R!"
 print(x)`;
 kernel.execute({ code });

@@ -35,7 +35,8 @@ test.describe('C++ kernel', () => {
           messageHandler: new g.DOMMessageHandler({ targetElement: 'target' }),
           worker,
         });
-        const code = `#include <iostream>
+        const code = `
+#include <iostream>
 #include <string>
 
 std::string name;

@@ -7,6 +7,7 @@ const kernel = new XeusKernel({
   messageHandler: new DOMMessageHandler({ targetElement: 'target', progressElement: 'progress' }),
   // :worker:
 });
-const code = `from IPython import display
+const code = `
+from IPython import display
 display.Image(filename='/share/jupyter/kernels/xpython/logo-64x64.png')`;
 kernel.execute({ code });

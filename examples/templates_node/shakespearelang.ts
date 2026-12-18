@@ -7,7 +7,8 @@ const kernel = new XeusKernel({
   logger: new FileLogger({ filename: 'xeus-runner.log' }),
   worker: process.argv.includes('--worker'),
 });
-const code = `Do Not Adieu, a play in two acts.
+const code = `
+Do Not Adieu, a play in two acts.
 
 Romeo, a young man with a remarkable patience.
 Juliet, a likewise young woman of remarkable grace.

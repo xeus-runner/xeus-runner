@@ -22,12 +22,14 @@ Run an R kernel in the browser, using `ggplot2`, and show the plot in the `targe
       messageHandler: new DOMMessageHandler({ targetElement: 'target', progressElement: 'progress' }),
       worker: true
     });
-    let code = `writeLines(paste("R:", R.version.string))
+    let code = `
+writeLines(paste("R:", R.version.string))
 writeLines(paste("Platform:", R.version$platform))
 writeLines(paste("ggplot2:", packageVersion("ggplot2")))`;
     kernel.execute({ code });
 
-    code = `library(ggplot2)
+    code = `
+library(ggplot2)
 
 data <- expand.grid(x = 0:1, y = 0:1)
 data$z <- c(1, 2, 3, 4)

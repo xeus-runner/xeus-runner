@@ -10,7 +10,8 @@ const kernel = new XeusKernel({
 });
 
 await kernel.execute({
-  code: `from bokeh.io import output_notebook
+  code: `
+from bokeh.io import output_notebook
 output_notebook()`,
 });
 
@@ -19,7 +20,8 @@ while ((window as any)._bokeh_is_loading !== 0) {
   await new Promise((resolve) => setTimeout(resolve, 100));
 }
 
-const code = `from bokeh.layouts import layout
+const code = `
+from bokeh.layouts import layout
 from bokeh.models import Div, RangeSlider, Spinner
 from bokeh.plotting import figure, show
 

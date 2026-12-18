@@ -21,14 +21,16 @@ Run a Haskell kernel in the browser to compute primes and Fibonacci numbers, and
       messageHandler: new DOMMessageHandler({ targetElement: 'target', progressElement: 'progress' }),
       worker: true
     });
-    let code = `import System.Info
+    let code = `
+import System.Info
 import Data.Version`;
     kernel.execute({ code });
 
     code = `putStrLn ("Haskell: " ++ compilerName ++ " " ++ showVersion compilerVersion)`;
     kernel.execute({ code });
 
-    code = `primes :: [Int]
+    code = `
+primes :: [Int]
 primes = sieve [2..]
 
 sieve :: [Int] -> [Int]
@@ -37,7 +39,8 @@ sieve (p:xs) = p : sieve [x | x <- xs, mod x p /= 0]
 take 15 primes`;
     kernel.execute({ code });
 
-    code = `fibs :: [Integer]
+    code = `
+fibs :: [Integer]
 fibs = 0 : 1 : zipWith (+) fibs (tail fibs)
 
 fibs !! 100`;

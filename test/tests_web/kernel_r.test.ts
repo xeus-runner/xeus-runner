@@ -59,7 +59,8 @@ test.describe('R kernel', () => {
           worker,
         });
         await kernel.execute({
-          code: `library(ggplot2)
+          code: `
+library(ggplot2)
 data <- data.frame(
   x = 1:10,
   y = (1:10)^2
