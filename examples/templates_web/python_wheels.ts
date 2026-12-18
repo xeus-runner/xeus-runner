@@ -11,12 +11,14 @@ const kernel = new XeusKernel({
 });
 
 kernel.execute({
-  code: `import contourpy
+  code: `
+import contourpy
 
 contourpy.__version__`,
 });
 
 kernel.execute({
-  code: `cg = contourpy.contour_generator(z=[[1,2],[3,4]])
+  code: `
+cg = contourpy.contour_generator(z=[[1,2],[3,4]])
 cg.filled(2.5, 3.5)`,
 });

@@ -9,7 +9,8 @@ const kernel = new XeusKernel({
   messageHandler: new DOMMessageHandler({ targetElement: 'target', progressElement: 'progress' }),
   // :worker:
 });
-const code = `#include <iostream>
+const code = `
+#include <iostream>
 #include <string>
 
 std::string name;

@@ -7,7 +7,8 @@ const kernel = new XeusKernel({
   logger: new FileLogger({ filename: 'xeus-runner.log' }),
   worker: process.argv.includes('--worker'),
 });
-const code = `x <- "Hello from R!"
+const code = `
+x <- "Hello from R!"
 print(x)`;
 const ret = await kernel.execute({ code });
 console.log(ret);

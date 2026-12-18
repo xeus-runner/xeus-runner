@@ -22,7 +22,8 @@ Run a Python kernel in the browser, using `matplotlib`, and show the plot in the
       messageHandler: new DOMMessageHandler({ targetElement: 'target', progressElement: 'progress' }),
       worker: true
     });
-    let code = `import matplotlib as mpl
+    let code = `
+import matplotlib as mpl
 import platform
 import sys
 
@@ -31,7 +32,8 @@ print('Platform:', platform.system(), platform.machine())
 print('Matplotlib:', mpl.__version__)`;
     kernel.execute({ code });
 
-    code = `import matplotlib.pyplot as plt
+    code = `
+import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots()
 cs = ax.contourf([[1, 2], [3, 4]])

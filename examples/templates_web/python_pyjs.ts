@@ -10,7 +10,8 @@ const kernel = new XeusKernel({
   // :worker:
 });
 kernel.execute({
-  code: `from pyjs.js import window
+  code: `
+from pyjs.js import window
 
 document = window.document
 

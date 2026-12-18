@@ -33,7 +33,8 @@ const kernel = new XeusKernel({
   messageHandler: new DOMMessageHandler({ targetElement: 'target' }),
   worker: true
 });
-kernel.execute({ code: `import numpy as np
+kernel.execute({ code: `
+import numpy as np
 print("Hello from Python!")
 np.sqrt(2.0)` });
 ```
@@ -54,7 +55,8 @@ Simple example of adding JavaScript directly to a HTML page, using the `dist_web
       messageHandler: new DOMMessageHandler({ targetElement: 'target' }),
       worker: true
     });
-    kernel.execute({ code: `import numpy as np
+    kernel.execute({ code: `
+import numpy as np
 print("Hello from Python!")
 np.sqrt(2.0)` });
   </script>
@@ -82,7 +84,8 @@ const kernel = new XeusKernel({
   packages: ['numpy'],
   worker: true
 });
-const code = `import numpy as np
+const code = `
+import numpy as np
 print("Hello from Python!", np.sqrt(2.0))`;
 const ret = await kernel.execute({ code });
 console.log(ret);
@@ -100,7 +103,8 @@ const kernel = new XeusKernel({
   packages: ['numpy'],
   worker: true
 });
-const code = `import numpy as np
+const code = `
+import numpy as np
 print("Hello from Python!", np.sqrt(2.0))`;
 const ret = await kernel.execute({ code });
 console.log(ret);

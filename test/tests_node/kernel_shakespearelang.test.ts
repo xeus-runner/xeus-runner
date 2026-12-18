@@ -6,7 +6,8 @@ describe('Shakespearelang kernel', () => {
       type: 'shakespearelang',
       worker,
     });
-    const code = `Do Not Adieu, a play in two acts.
+    const code = `
+Do Not Adieu, a play in two acts.
 
 Romeo, a young man with a remarkable patience.
 Juliet, a likewise young woman of remarkable grace.
@@ -114,7 +115,8 @@ Ophelia:
       worker,
     });
     const raiseReturn = await kernel.execute({
-      code: `An Erroneous Play.
+      code: `
+An Erroneous Play.
 
 Romeo, a young man.
 Juliet, a young woman.

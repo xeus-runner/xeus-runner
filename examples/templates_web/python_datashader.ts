@@ -9,7 +9,8 @@ const kernel = new XeusKernel({
   // :worker:
 });
 kernel.execute({
-  code: `from colorcet import bgy
+  code: `
+from colorcet import bgy
 import datashader as ds
 import datashader.transfer_functions as tf
 import pandas as pd

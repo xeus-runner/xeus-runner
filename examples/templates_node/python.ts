@@ -8,7 +8,8 @@ const kernel = new XeusKernel({
   logger: new FileLogger({ filename: 'xeus-runner.log' }),
   worker: process.argv.includes('--worker'),
 });
-const code = `import numpy as np
+const code = `
+import numpy as np
 print("Hello from Python!", np.sqrt(2.0))`;
 const ret = await kernel.execute({ code });
 console.log(ret);

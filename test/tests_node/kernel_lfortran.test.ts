@@ -3,7 +3,8 @@ import { XeusKernel } from '@xeus-runner/xeus-runner';
 describe('LFortran kernel', () => {
   it.each([false, true])('runs, worker: %s', async (worker) => {
     const kernel = new XeusKernel({ type: 'fortran', worker });
-    const code = `real :: a, b, result
+    const code = `
+real :: a, b, result
 a = 5.7
 b = 0.5
 result = a + b

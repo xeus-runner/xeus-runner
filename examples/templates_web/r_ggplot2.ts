@@ -8,7 +8,8 @@ const kernel = new XeusKernel({
   messageHandler: new DOMMessageHandler({ targetElement: 'target', progressElement: 'progress' }),
   // :worker:
 });
-const code = `library(ggplot2)
+const code = `
+library(ggplot2)
 
 data <- data.frame(
   x = 1:10,

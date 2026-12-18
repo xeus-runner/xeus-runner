@@ -8,7 +8,8 @@ const kernel = new XeusKernel({
   messageHandler: new DOMMessageHandler({ targetElement: 'target', progressElement: 'progress' }),
   // :worker:
 });
-const code = `import numpy as np
+const code = `
+import numpy as np
 print("Hello from Python!")
 np.sqrt(2.0)`;
 kernel.execute({ code });

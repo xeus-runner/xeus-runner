@@ -7,7 +7,8 @@ test.describe('LFortran kernel', () => {
       await coiNavigate(page, { coi });
       const output = await page.evaluate(async (worker) => {
         const kernel = new (globalThis as any).XeusKernel({ type: 'fortran', worker });
-        const code = `real :: a, b, result
+        const code = `
+real :: a, b, result
 a = 5.7
 b = 0.5
 result = a + b

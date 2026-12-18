@@ -21,11 +21,13 @@ Run an LFortran kernel in the browser to approximate pi and compute factorials, 
       messageHandler: new DOMMessageHandler({ targetElement: 'target', progressElement: 'progress' }),
       worker: true
     });
-    let code = `use iso_fortran_env, only: compiler_version
+    let code = `
+use iso_fortran_env, only: compiler_version
 print *, compiler_version()`;
     kernel.execute({ code });
 
-    code = `integer :: i
+    code = `
+integer :: i
 real(8) :: total
 total = 0
 do i = 0, 100000
@@ -34,7 +36,8 @@ end do
 print '(A, F10.6)', "Leibniz series for pi: ", 4 * total`;
     kernel.execute({ code });
 
-    code = `integer function factorial(n) result(r)
+    code = `
+integer function factorial(n) result(r)
   integer, intent(in) :: n
   integer :: k
   r = 1
@@ -44,7 +47,8 @@ print '(A, F10.6)', "Leibniz series for pi: ", 4 * total`;
 end function`;
     kernel.execute({ code });
 
-    code = `integer :: j
+    code = `
+integer :: j
 do j = 1, 10
   print '(I2, A, I8)', j, "! = ", factorial(j)
 end do`;

@@ -38,7 +38,8 @@
     kernel.execute({ code: 'print("Hello from Python!")' });
 
     kernel.execute({
-      code: `import matplotlib.pyplot as plt
+      code: `
+import matplotlib.pyplot as plt
 fig, ax = plt.subplots()
 cs = ax.contourf([[1, 2], [3, 4]])
 fig.colorbar(cs, ax=ax)

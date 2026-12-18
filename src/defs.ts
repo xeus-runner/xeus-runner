@@ -75,7 +75,8 @@ export interface XeusKernelOptions {
  */
 export interface ExecuteOptions {
   /**
-   * Code to execute, as string.
+   * Code to execute, as string. Strips lines at the start and end of the string that are completely
+   * whitespace.
    */
   code: string;
 }

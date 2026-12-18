@@ -21,11 +21,13 @@ Run an Octave kernel in the browser to solve a linear system, and show the outpu
       messageHandler: new DOMMessageHandler({ targetElement: 'target', progressElement: 'progress' }),
       worker: true
     });
-    let code = `disp(["Octave: ", version()])
+    let code = `
+disp(["Octave: ", version()])
 disp(["Platform: ", computer()])`;
     kernel.execute({ code });
 
-    code = `A = magic(3)
+    code = `
+A = magic(3)
 b = [1; 2; 3]
 x = inv(A) * b`;
     kernel.execute({ code });

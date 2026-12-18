@@ -10,7 +10,8 @@ const kernel = new XeusKernel({
 });
 
 kernel.execute({
-  code: `import asyncio
+  code: `
+import asyncio
 
 async def recv_send(event1, event2):
     print('1) waiting for event1')
@@ -26,7 +27,8 @@ waiter_task = asyncio.create_task(recv_send(event1, event2))`,
 });
 
 kernel.execute({
-  code: `async def send_recv(event1, event2):
+  code: `
+async def send_recv(event1, event2):
     print('a) waiting at start')
     await asyncio.sleep(2)
     event1.set()

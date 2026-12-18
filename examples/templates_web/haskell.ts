@@ -7,7 +7,8 @@ const kernel = new XeusKernel({
   messageHandler: new DOMMessageHandler({ targetElement: 'target', progressElement: 'progress' }),
   // :worker:
 });
-const code = `main :: IO ()
+const code = `
+main :: IO ()
 main = putStrLn "Hello from Haskell!"
 main`;
 kernel.execute({ code });
