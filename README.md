@@ -196,5 +196,5 @@ npm install
 npm run build
 ```
 
-The built documentation is in `docs/build`. Alternatively use `npm start` to run a development
-server that rebuilds the documentation when files change.
+The built documentation is in `docs/build` and can be served on http://localhost:3000/ using
+`npm run serve`. Alternatively use `npm run serve-coi` to serve with cross-origin isolation.
