@@ -4,7 +4,19 @@ export default {
   docs: [
     'index',
     'usage',
-    'tutorials',
+    {
+      type: 'category',
+      label: 'Tutorials',
+      link: { type: 'doc', id: 'tutorials' },
+      items: [
+        'tutorials/browser-cdn',
+        'tutorials/browser-local',
+        'tutorials/browser-bundle',
+        'tutorials/node-javascript',
+        'tutorials/node-typescript',
+        'tutorials/node-local',
+      ],
+    },
     {
       type: 'category',
       label: 'Live examples',

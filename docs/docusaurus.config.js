@@ -23,6 +23,12 @@ export default {
   baseUrl: process.env.READTHEDOCS_CANONICAL_URL
     ? new URL(process.env.READTHEDOCS_CANONICAL_URL).pathname
     : '/',
+  onBrokenAnchors: 'throw',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'throw',
+    },
+  },
   future: {
     v4: true,
     faster: true,
@@ -66,7 +72,7 @@ export default {
       darkTheme: prismThemes.palenight,
     },
     navbar: {
-      title: 'xeus-runner',
+      title: 'xeus-runner documentation',
       items: [
         {
           href: 'https://github.com/xeus-runner/xeus-runner',

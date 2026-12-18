@@ -5,7 +5,9 @@ slug: /
 # xeus-runner
 
 Run **xeus** WebAssembly kernels in TypeScript/JavaScript projects outside of JupyterLite in a web
-browser or from the command line using Node.js.
+browser or from the command line using Node.js. This allows you to use programming languages such as
+Python, R and C++ in your browser and from the command line without having to pre-install the
+programming language packages or JupyterLab/JupyterLite.
 
 Documentation here is a work in progress.
 
