@@ -79,8 +79,10 @@ export abstract class MambajsXeusKernelImpl extends XeusRemoteKernelBase {
     // calling super.initialize.
     this.log(LogLevel.Debug, 'XeusKernelImplOptions', options);
 
-    const { envLock, kernelType, untarjsBaseUrl } = options;
+    const { envLock, kernelPrefixUrl, kernelType, untarjsBaseUrl } = options;
     const { packageName: kernelPackageName, specName: kernelSpecName } = kernelType;
+    // The kernel (binary and kernel spec) comes from its package, or from an installed prefix.
+    const kernelFromPackage = kernelPrefixUrl === undefined;
 
     const unpackWasmUrl = untarjsBaseUrl
       ? new URL('unpack.wasm', untarjsBaseUrl).href
@@ -101,7 +103,7 @@ export abstract class MambajsXeusKernelImpl extends XeusRemoteKernelBase {
       const pipPackages = options.pipPackages ?? [];
       this._progress(0, 'Solving environment');
       this._envLock = await createEnvLock({
-        packages: [kernelPackageName, ...packages],
+        packages: kernelFromPackage ? [kernelPackageName, ...packages] : packages,
         pipPackages,
         channels,
         platform,
@@ -139,8 +141,9 @@ export abstract class MambajsXeusKernelImpl extends XeusRemoteKernelBase {
     await Promise.all(
       Object.keys(pkgs).map(async (filename) => {
         const pkg = pkgs[filename];
-        const isKernelSpecPkg = pkg.name === kernelPackageName;
-        const isKernelBinaryPkg = pkg.name === kernelPackageName || pkg.name === 'xeus-pywrap';
+        const isKernelSpecPkg = kernelFromPackage && pkg.name === kernelPackageName;
+        const isKernelBinaryPkg =
+          kernelFromPackage && (pkg.name === kernelPackageName || pkg.name === 'xeus-pywrap');
         const pkgUrl = computePackageUrl(pkg, filename, channelInfo);
         // Cache the raw archive extraction (not the processed output of untarCondaPackage) as
         // installPackagesToEmscriptenFS will run untarCondaPackage on it again in
@@ -198,6 +201,10 @@ export abstract class MambajsXeusKernelImpl extends XeusRemoteKernelBase {
         }
       }),
     );
+
+    if (kernelPrefixUrl !== undefined) {
+      kernelSpec = await this.loadKernelFromPrefix(kernelPrefixUrl, kernelSpecName);
+    }
 
     if (kernelSpec === undefined) {
       throw new Error('No kernelSpec found');
@@ -313,6 +320,61 @@ export abstract class MambajsXeusKernelImpl extends XeusRemoteKernelBase {
 
   protected async listInstalledPackages(): Promise<void> {
     // Not implemented.
+  }
+
+  /**
+   * Take the kernel from the installed prefix served at `prefixUrl` instead of from a package.
+   * Adds the files of the kernel binary to the blob cache and returns the kernel spec.
+   */
+  protected async loadKernelFromPrefix(prefixUrl: string, specName?: string): Promise<any> {
+    if (specName === undefined) {
+      throw new Error("'kernelPrefixUrl' needs a kernel type with a 'specName'");
+    }
+    const baseUrl = prefixUrl.endsWith('/') ? prefixUrl : `${prefixUrl}/`;
+    const fetchFile = async (path: string): Promise<Uint8Array | undefined> => {
+      const url = new URL(path, baseUrl).href;
+      this.log(LogLevel.Debug, 'fetching from prefix', url);
+      const response = await fetch(url);
+      if (response.status === 404) {
+        return undefined;
+      }
+      if (!response.ok) {
+        throw new Error(`Cannot fetch ${url}: HTTP status ${response.status}`);
+      }
+      return new Uint8Array(await response.arrayBuffer());
+    };
+
+    const kernelSpecPath = `share/jupyter/kernels/${specName}/kernel.json`;
+    const kernelSpecData = await fetchFile(kernelSpecPath);
+    if (kernelSpecData === undefined) {
+      throw new Error(`No ${kernelSpecPath} in prefix ${prefixUrl}`);
+    }
+    const kernelSpec = JSON.parse(new TextDecoder('utf-8').decode(kernelSpecData));
+
+    const binaryName = (kernelSpec.argv as string[])[0].split('/').at(-1);
+    const types = {
+      js: 'text/javascript',
+      wasm: 'application/wasm',
+      data: 'application/octet-stream', // Only some kernels have one.
+    };
+    await Promise.all(
+      Object.entries(types).map(async ([extension, type]) => {
+        const name = `bin/${binaryName}.${extension}`;
+        let array = await fetchFile(name);
+        if (array === undefined) {
+          if (extension !== 'data') {
+            throw new Error(`No ${name} in prefix ${prefixUrl}`);
+          }
+          return;
+        }
+        if (extension === 'js') {
+          array = this.maybePatchJs(name, array);
+        }
+        this._blobCache.set(`${binaryName}.${extension}`, new Blob([array as any], { type }));
+      }),
+    );
+
+    return kernelSpec;
   }
 
   protected log(level: LogLevel, ...msg: any[]): void {

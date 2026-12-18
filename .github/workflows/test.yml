@@ -118,6 +118,12 @@ jobs:
         working-directory: test
         run: npx playwright install chromium
 
+      # Environment with a kernel installed, to test taking the kernel from a prefix.
+      - name: Create prefix
+        if: matrix.type == 'node'
+        working-directory: test
+        run: npm run create_prefix
+
       - name: Test
         working-directory: test
         run: npm run test:${{ matrix.type }}

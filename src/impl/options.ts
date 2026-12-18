@@ -10,6 +10,7 @@ export interface XeusKernelImplOptions extends IXeusWorkerKernel.IOptions {
   pipPackages?: string[];
   channels?: string[];
   platform?: Platform;
+  kernelPrefixUrl?: string;
   untarjsBaseUrl?: string;
   log: boolean; // Whether to post log messages to the XeusKernel.
 }

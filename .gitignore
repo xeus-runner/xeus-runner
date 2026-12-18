@@ -18,4 +18,5 @@ src/version.ts
 
 test/package-lock.json
 test/.pkg_cache/
+test/.prefix/
 test-results/

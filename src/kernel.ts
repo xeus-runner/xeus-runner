@@ -121,6 +121,7 @@ export class XeusKernel {
       packages,
       pipPackages,
       platform,
+      kernelPrefixUrl: options.kernelPrefixUrl,
       baseUrl: '',
       untarjsBaseUrl: options.untarjsBaseUrl ?? import.meta.url,
       kernelId: 'unique',

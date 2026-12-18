@@ -48,6 +48,21 @@ export interface XeusKernelOptions {
   platform?: Platform;
 
   /**
+   * URL of an installed prefix, such as a conda environment served over HTTP, to take the kernel
+   * from instead of from the kernel package. Use this to run a kernel that is built and installed
+   * locally rather than packaged.
+   *
+   * Two things are read from the prefix: the kernel spec
+   * `share/jupyter/kernels/${specName}/kernel.json` and the kernel binary it names in `bin/`
+   * (`.js`, `.wasm` and `.data` if there is one). `type` must be a `KernelType` with a `specName`.
+   *
+   * Everything else the kernel needs still comes from packages (`envLock`, or `packages` and
+   * `channels`), so these must include the dependencies of the kernel. The kernel package itself
+   * is not added to `packages`.
+   */
+  kernelPrefixUrl?: string;
+
+  /**
    * Whether to use web worker or not, default is `false`.
    */
   worker?: boolean;

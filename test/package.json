@@ -15,6 +15,7 @@
     "serve:simple": "npx static-handler --port 4500 dist_web/",
     "serve:cross-origin": "npx static-handler --coi --port 4501 dist_web/",
     "show_cache": "ls .pkg_cache",
+    "create_prefix": "micromamba create --yes -p ./.prefix --platform emscripten-wasm32 -c https://prefix.dev/emscripten-forge/6x -c conda-forge xeus-lua",
     "test": "npm run test:unit && npm run test:node && npm run test:web",
     "test:node": "NODE_OPTIONS='--experimental-vm-modules --import ./tests_node/fetch_preload.ts' sh -c 'jest \"${@:-tests_node}\"' --",
     "test:web": "cd tests_web && playwright test --project=chromium",

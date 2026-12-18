@@ -11,6 +11,7 @@
       "!**/dist_*",
       "!**/lib",
       "!**/tmp_*",
+      "!test/.prefix",
       "!docs/.docusaurus",
       "!docs/build",
       "!docs/docs/api",
